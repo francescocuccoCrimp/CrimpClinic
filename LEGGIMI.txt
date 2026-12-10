@@ -1,0 +1,44 @@
+CRIMPCLINIC — PWA personale, v2.3.2
+
+INSTALLAZIONE SU IPHONE
+1. Estrai lo ZIP. Pubblica i file contenuti nella cartella climbload su un hosting statico HTTPS (ad esempio GitHub Pages o Netlify). Il file index.html deve trovarsi nella radice pubblicata. Non pubblicare mai i backup JSON/CSV con i tuoi dati.
+2. Apri l'indirizzo HTTPS in Safari su iPhone. Usa Condividi > Aggiungi alla schermata Home, con Apri come app web attivo se disponibile.
+3. Apri CrimpClinic dall'icona appena creata mentre sei online. Attendi che in fondo alla schermata appaia "Locale · offline pronto". Puoi provare a chiudere l'app, attivare la modalità aereo e riaprirla.
+4. In Impostazioni imposta nome, peso, tema, colori e, se possibile, richiedi archiviazione persistente. Il diario parte vuoto; i dati dimostrativi sono facoltativi.
+
+L'hosting serve solo i file dell'applicazione; nessun dato di allenamento viene inviato a un server dal codice. Non ci sono account, servizi esterni, pubblicità, telemetria, font online o abbonamenti. I dati sono separati per origine e browser/contenitore: usa sempre la stessa icona e lo stesso indirizzo. La rimozione dell'app o la cancellazione dei dati del browser può eliminare l'archivio. Esporta backup JSON regolari in File (o altra posizione personale). L'importazione sostituisce l'archivio corrente dopo conferma.
+
+ANTEPRIMA / COMPUTER
+Per eseguire il pacchetto in locale: apri un terminale nella cartella climbload, esegui `python3 -m http.server 8000`, poi apri http://localhost:8000. Il service worker richiede HTTPS o localhost. Il file singolo CrimpClinic_Anteprima.html, fornito separatamente, è una versione autonoma per browser; non installabile come PWA e non condivide necessariamente l'archivio con la versione HTTPS. Il comportamento di salvataggio dei file locali dipende dal browser.
+
+USO
+- Home: settimana di calendario lunedì–domenica, due grafici del carico a curve morbide, seguiti dal calendario mensile heatmap con celle bicolori diagonali per giorni misti; scala relativa al mese separata per disciplina.
+- +: apre o riprende la registrazione. Il calendario permette l'inserimento retroattivo. Ogni giorno raggruppa i blocchi di tutte le attività. È possibile modificare/eliminare ogni blocco o eliminare il giorno. Termina allenamento chiude il blocco in preparazione; i blocchi già registrati sono salvati automaticamente.
+- Statistiche: ultimi 7, 30, 90 o 365 giorni. Per 30/90/365 giorni i grafici aggregano in intervalli di 3/7/30 giorni. Le curve sono interpolazioni grafiche, non nuove misure. I giorni senza dati RPE sono lasciati vuoti.
+- Impostazioni: nome, peso, tema, palette predefinite e colore libero per entrambe le discipline; tonalità adattate al contrasto del tema. Export CSV con separatore punto e virgola, decimale a virgola; backup JSON completo. Non ci sono modelli né timer.
+
+ALGORITMI
+Arrampicata: somma(movimenti * RPE locale). RPE medio ponderato = carico / movimenti totali.
+Trave: kg per mano / (peso corporeo / 2) * serie * ripetizioni per serie per mano * secondi per ripetizione * numero di mani * RPE. Il peso corporeo storico è memorizzato per blocco. Le alzate da terra partono da 3 secondi, una mano; kg, serie e ripetizioni inseribili. Se si allenano le due mani con carichi diversi, registrare due blocchi da una mano. Nelle sospensioni bilaterali inserire i kg effettivi stimati per singola mano (a peso corporeo 70 kg, senza piedi e con carico simmetrico: 35 kg/mano). Il 100% del riferimento non è il 100% MVC. Il carico normalizzato è un indice di esposizione forza-tempo; quello ponderato include anche RPE. Le unità della trave non sono intercambiabili con le unità dell'arrampicata; non sono sommate. Non sono indici clinicamente validati di rischio di infortunio. L'RPE si riferisce allo sforzo percepito a dita e avambracci.
+
+PRIVACY E LIMITI
+IndexedDB è l'archivio principale; localStorage è un ripiego se IndexedDB non è disponibile. In assenza di entrambi l'app segnala esplicitamente che i dati sono temporanei. Non inserire dati reali finché non hai verificato salvataggio e offline sulla tua installazione iPhone. Non modificare la provenienza URL una volta avviato il diario, senza esportare e reimportare un backup.
+
+AGGIORNAMENTO DA CLIMBLOAD
+Pubblica questi file nello stesso percorso HTTPS della versione precedente. Gli identificativi dell’archivio e il formato backup v2 sono mantenuti. Esporta comunque un backup prima di aggiornare. L’icona e il nome della PWA già installata potrebbero richiedere una nuova aggiunta alla Home; verifica prima il backup. Il tema chiaro usa un arancione del marchio più scuro per leggibilità. Schermata di avvio nera con logo e scritta, 500 ms. Nessun account.
+
+VERSIONE 2.2
+Board viene mostrato come Circuiti/Lead ovunque, incluso CSV; il codice interno Board e lo schema backup v2 sono conservati per compatibilità. Arrampicata: movimenti e RPE affiancati; RPE a tendina. Trave: kg manuali, serie 1–15, ripetizioni 1–30, secondi 1–30 più 40, 45, 50, 60, 90, 120; Altro permette valori liberi validi. RPE trave su cursore intero 0–10, da confermare ogni blocco. I grafici mantengono le UA reali e le scale separate; la heatmap usa il massimo mensile di ogni disciplina, non soglie cliniche.
+
+NOVITÀ 2.3.0
+- Home: grafici settimanali distinti e calendario mensile heatmap in formato compatto adattivo, riepilogo del giorno apribile in Calendario.
+- Registrazione: controlli più compatti, blocchi del giorno espandibili. Slider RPE trave da 0 a 10, con segmenti e colore dinamico; il colore esprime solo lo sforzo percepito, non il rischio di infortunio. L'RPE non è confermato automaticamente.
+- Statistiche: trave limitata a carico, tempo totale s-mano e RPE medio ponderato; arrampicata conserva le metriche e la distribuzione Boulder/Circuiti-Lead. Le altre metriche della trave non sono cancellate dall'archivio né dal CSV.
+- Su schermi piccoli, con testo ingrandito, avvisi o liste espanse, resta disponibile lo scorrimento. Gli algoritmi e gli identificativi dell'archivio non cambiano.
+
+2.3.1: Home con riepilogo del mese corrente, intervalli settimanali lunedì–domenica limitati al mese e calendario degli ultimi 7 giorni. I periodi futuri sono vuoti. Statistiche con grafici più grandi; se necessario si scorre.
+
+DATA: il pulsante + apre oggi; per registrare a una data passata usa il calendario. Le bozze non salvate mantengono i parametri e richiedono conferma per cambiare data.
+
+MODELLI PERSONALI (2.3.2): dalla registrazione o dalle impostazioni, crea manualmente modelli per una disciplina alla volta; aggiungi blocchi con RPE e parametri preimpostati. Avvia un modello, modifica i parametri della singola seduta e registra un blocco o tutti i rimanenti dopo averli completati. Il modello originale non cambia; puoi modificarlo, duplicarlo o eliminarlo dalla gestione modelli. I modelli sono inclusi nei backup JSON v2. La sessione in corso non viene salvata come bozza persistente: i blocchi già registrati restano nello storico.
+MIGRAZIONE: esporta il backup JSON dal vecchio indirizzo, poi importalo nel nuovo.

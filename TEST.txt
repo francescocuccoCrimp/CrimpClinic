@@ -1,0 +1,7 @@
+CrimpClinic 2.3.1 — prove locali
+Node --check: app.js, sw.js superati.
+Chromium: totale mensile 2545 UA, 7 giorni nella Home, 2 settimane con dati e settimane future vuote, selezione del giorno e passaggio al calendario mensile verificati. Tre grafici in entrambe le discipline; Home senza scorrimento alle dimensioni 375×812, 390×844, 402×874 e 430×932 nelle condizioni standard del test. Statistiche arrampicata: grafici più grandi, leggero scorrimento per distribuzione. Nessun errore JavaScript non gestito. Test con storage simulato; aree di sicurezza iOS, persistenza reale e offline non verificati.
+
+2.3.2 hotfix data — Node --check: app.js e sw.js superati. Test Chromium con orologio simulato Europe/Rome e localStorage simulato: cambio giorno con app aperta, riavvio con bozza precedente, pulsante + sulla data corrente, registrazione retrodatata esplicita, spostamento di una bozza non salvata previa conferma; storico non alterato. Nessun errore JavaScript non gestito. Safari reale, IndexedDB e offline non verificati.
+
+2.3.2 modelli: Node --check app.js, core.js, sw.js superati. Chromium con pagina inline e localStorage simulato: creazione modello trave di quattro blocchi, variazione temporanea dei kg, registrazione singola e multipla senza duplicati, modello originale invariato; creazione e registrazione Boulder e Circuiti/Lead; ripristino dello stato serializzato con tre modelli e sei blocchi; nessun errore JavaScript non gestito. Test di archivio reale, import/export mediante file, service worker e Safari su iPhone ancora da effettuare.
