@@ -46,3 +46,6 @@
 
 /* Personal workout models */
 .template-train-tools{gap:5px}.template-train-tools button{font-size:11px;padding:8px;min-height:44px}.tpl-list h2,.tpl-block h2{overflow-wrap:anywhere}.tpl-list-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.tpl-list-actions button{font-size:12px;padding:8px 4px}.tpl-order{gap:5px}.tpl-order button{min-width:44px;padding:7px}.tpl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tpl-label{margin:8px 0 5px}.tpl-label input,.tpl-label select{display:block;margin-top:4px}.tpl-block .small{margin-top:5px}.tpl-block .primary{font-size:12px}.tpl-block input:disabled,.tpl-block select:disabled{opacity:.7}.tpl-block .grid3{gap:6px}#app[data-page=templates] .main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+
+/* 2.3.3: calibration settings only */
+.calibration-panel .grid2{align-items:end;gap:8px}.calibration-panel .grid2 button{white-space:normal;line-height:1.2;font-size:12px;min-height:44px}.calibration-panel details{margin-top:12px}.calibration-panel input{min-width:0;width:100%}.calibration-panel .primary{margin-bottom:8px}

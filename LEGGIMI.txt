@@ -1,4 +1,4 @@
-CRIMPCLINIC — PWA personale, v2.3.2
+CRIMPCLINIC — PWA personale, v2.3.3
 
 INSTALLAZIONE SU IPHONE
 1. Estrai lo ZIP. Pubblica i file contenuti nella cartella climbload su un hosting statico HTTPS (ad esempio GitHub Pages o Netlify). Il file index.html deve trovarsi nella radice pubblicata. Non pubblicare mai i backup JSON/CSV con i tuoi dati.
@@ -17,7 +17,7 @@ USO
 - Statistiche: ultimi 7, 30, 90 o 365 giorni. Per 30/90/365 giorni i grafici aggregano in intervalli di 3/7/30 giorni. Le curve sono interpolazioni grafiche, non nuove misure. I giorni senza dati RPE sono lasciati vuoti.
 - Impostazioni: nome, peso, tema, palette predefinite e colore libero per entrambe le discipline; tonalità adattate al contrasto del tema. Export CSV con separatore punto e virgola, decimale a virgola; backup JSON completo. Non ci sono modelli né timer.
 
-ALGORITMI
+ALGORITMI (originali, ripristinabili con coefficienti 1/1)
 Arrampicata: somma(movimenti * RPE locale). RPE medio ponderato = carico / movimenti totali.
 Trave: kg per mano / (peso corporeo / 2) * serie * ripetizioni per serie per mano * secondi per ripetizione * numero di mani * RPE. Il peso corporeo storico è memorizzato per blocco. Le alzate da terra partono da 3 secondi, una mano; kg, serie e ripetizioni inseribili. Se si allenano le due mani con carichi diversi, registrare due blocchi da una mano. Nelle sospensioni bilaterali inserire i kg effettivi stimati per singola mano (a peso corporeo 70 kg, senza piedi e con carico simmetrico: 35 kg/mano). Il 100% del riferimento non è il 100% MVC. Il carico normalizzato è un indice di esposizione forza-tempo; quello ponderato include anche RPE. Le unità della trave non sono intercambiabili con le unità dell'arrampicata; non sono sommate. Non sono indici clinicamente validati di rischio di infortunio. L'RPE si riferisce allo sforzo percepito a dita e avambracci.
 
@@ -42,3 +42,6 @@ DATA: il pulsante + apre oggi; per registrare a una data passata usa il calendar
 
 MODELLI PERSONALI (2.3.2): dalla registrazione o dalle impostazioni, crea manualmente modelli per una disciplina alla volta; aggiungi blocchi con RPE e parametri preimpostati. Avvia un modello, modifica i parametri della singola seduta e registra un blocco o tutti i rimanenti dopo averli completati. Il modello originale non cambia; puoi modificarlo, duplicarlo o eliminarlo dalla gestione modelli. I modelli sono inclusi nei backup JSON v2. La sessione in corso non viene salvata come bozza persistente: i blocchi già registrati restano nello storico.
 MIGRAZIONE: esporta il backup JSON dal vecchio indirizzo, poi importalo nel nuovo.
+
+CALIBRAZIONE 2.3.3
+In Impostazioni > Calibrazione del carico, modifica il divisore temporale trave (0,5–30) e l’esponente RPE (1–5), poi premi Applica e ricalcola lo storico. Default 3 e 2,5; Originali 1 e 1. Intensità ponderata = 10 × (RPE/10)^esponente. Arrampicata = movimenti × intensità; trave = kg/mano / (PC storico/2) × secondi-mano / divisore × intensità. Il calcolo avviene per blocco, poi si sommano i valori per giorno o periodo. L’RPE medio conserva la ponderazione originale per volume (movimenti o secondi-mano × forza relativa). Nessun cambiamento ai dati grezzi. I coefficienti sono inclusi nei backup JSON v2 e nelle colonne del CSV. I backup precedenti adottano i nuovi default; gli indici restano sperimentali, non equivalenti a carico biomeccanico validato.
