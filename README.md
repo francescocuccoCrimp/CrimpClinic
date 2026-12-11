@@ -22,3 +22,7 @@ Versione 2.3.3: calibrazione globale in Impostazioni (default divisore trave 3, 
 - Valutazione facoltativa delle giornate miste dopo allenamento; confronto mostrato dopo la risposta, suggerimenti dopo 20 valutazioni valide, verifica cronologica separata, applicazione manuale retroattiva. Nessuna distinzione warm-up/allenamento.
 - Formato JSON v2 esteso con checkins, ratings e tests; importazione dei backup 2.3.3, senza modifiche agli algoritmi base o ai dati storici. Il CSV degli allenamenti conserva le stesse colonne. Per conservare tutti i nuovi dati usare il backup JSON. Non ripristinare un backup 2.4.0 in una versione precedente, che non conosce i nuovi campi.
 - Tutti i dati rimangono in locale. Nessuna sincronizzazione o trasmissione al repository. L'indice di carico e la calibrazione sono sperimentali, non strumenti validati di diagnosi o previsione del rischio di lesione.
+
+
+## 2.4.1 — Sport Tech B
+Tema B, panoramica settimanale (7 giorni vs media dei 28 precedenti), confronto mensile con mese precedente completo, statistiche con confronto fra periodi consecutivi di pari durata, cursore trascinabile sui grafici di carico, mese e riepilogo TUT/RPE in Home. Archivio e coefficienti invariati; nessun dato dimostrativo inserito automaticamente.

@@ -57,3 +57,27 @@
 .compact-filter{margin:4px 0 8px}.compact-filter select,.inline-select{width:auto;min-width:92px;max-width:52%;height:34px;min-height:34px;padding:4px 9px;font-size:12px}.legend-toggle{font-size:10px;padding:4px 6px;min-height:29px;background:var(--field)}.legend-toggle[aria-pressed=false]{opacity:.42;text-decoration:line-through}.hand-palm{fill:var(--field);stroke:var(--muted);stroke-width:1}.hand-joint{fill:var(--field)}.check-marker,.test-marker{position:absolute!important;z-index:3;bottom:4px;width:5px;height:5px;background:#67B888;border:1px solid var(--bg);border-radius:50%;left:calc(50% - 6px)}.test-marker{left:calc(50% + 3px);background:var(--text);border-radius:0;transform:rotate(45deg)}.zone24{padding:5px 0}.trend24{min-height:175px}.metrics24>div{padding:7px}.calibration-panel .metrics24{margin:8px 0}.day{position:relative}.check-short{min-height:34px}
 
 .symptom-value.pain{color:#F16B70}.symptom-value.fatigue{color:#E9BE58}.symptom-value.stiffness{color:#A9A1E3}.symptom24 .symptom-range.pain{accent-color:#F16B70}.symptom24 .symptom-range.fatigue{accent-color:#E9BE58}.symptom24 .symptom-range.stiffness{accent-color:#A9A1E3}[data-theme=light] .symptom-value.pain{color:#B52B38}[data-theme=light] .symptom-value.fatigue{color:#8B6600}[data-theme=light] .symptom-value.stiffness{color:#6553A9}.mini-key{font-size:10px;white-space:nowrap}.calendar-full .legend{flex-wrap:wrap}.block-list summary{cursor:pointer}
+
+/* Restyling visuale: nessuna modifica a struttura, dimensioni dei grafici, azioni o calcoli. */
+:root[data-skin=B]{--bg:#090b0d;--card:#161b20;--field:#222930;--line:#35414a;--text:#f6f7f8;--muted:#a9b5bf;--shadow:#0009;font-family:-apple-system,BlinkMacSystemFont,'Arial Narrow','Helvetica Neue',Arial,sans-serif}
+:root[data-skin=B][data-theme=light]{--bg:#f1f3f5;--card:#fff;--field:#e5e9ec;--line:#cbd2d8;--text:#14191e;--muted:#4e5e6b;--shadow:#172a4017}
+[data-skin=B] h1,[data-skin=B] .load-heading{font-weight:850;font-style:italic;letter-spacing:-.65px}[data-skin=B] h2,[data-skin=B] .eyebrow{font-weight:800;letter-spacing:.3px}[data-skin=B] .panel{border-radius:13px;background:linear-gradient(145deg,color-mix(in srgb,var(--card),var(--text) 3%),var(--card) 70%);box-shadow:0 4px 14px var(--shadow)}[data-skin=B] .load-heading{border-left:3px solid var(--climb);padding-left:7px}[data-skin=B] .trave-card .load-heading{border-color:var(--trave)}[data-skin=B] .num{font-weight:900;letter-spacing:-1.6px}[data-skin=B] .nav{border-radius:15px}[data-skin=B] .segment button.on{background:var(--climb);color:var(--climb-ink)}[data-skin=B] .segment button.on.trave{background:var(--trave);color:var(--trave-ink)}[data-skin=B] .check-short{background:var(--climb);color:var(--climb-ink)}[data-skin=B] button,[data-skin=B] input,[data-skin=B] select{border-radius:8px}
+
+/* B originale: unica nuova card, overview settimanale. */
+.month-delta{display:inline-block;line-height:18px;min-height:20px;vertical-align:middle}
+.weekly-overview{display:grid;grid-template-columns:1.55fr 1.05fr .75fr;align-items:center;gap:0;padding:7px 9px!important;min-height:52px}
+.weekly-label{display:flex;align-items:center;gap:6px;min-width:0;padding-right:4px}
+.weekly-label>svg{flex-shrink:0;color:var(--climb)}
+.weekly-label h2{font-size:11px;line-height:1.2;letter-spacing:0;margin:0 0 3px;white-space:normal}
+.weekly-label .small{font-size:9px;white-space:normal;line-height:1.2;display:block}
+.weekly-metric{display:flex;flex-direction:column;justify-content:center;align-items:center;background:transparent!important;min-width:0;min-height:39px;padding:2px 3px!important;border-left:1px solid var(--line);border-radius:0!important;gap:2px}
+.weekly-metric span{font-size:10px;font-weight:500;line-height:1.2;color:var(--muted);white-space:nowrap}
+.weekly-metric strong{font-size:19px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+@media(max-width:350px){.weekly-label>svg{display:none}.weekly-metric span{font-size:9px}.weekly-metric strong{font-size:17px}}
+/* Recupera soltanto l'ingombro della fascia nei display più bassi. */
+@media(max-height:900px){#app[data-page=home] .panel{margin-top:5px}#app[data-page=home] .load-card{padding-top:8px;padding-bottom:8px}#app[data-page=home] .load-card .chart{height:calc(var(--chart-home) - 7px)}#app[data-page=home] .trave-card .chart{height:calc(var(--chart-trave) - 7px)}}
+@media(max-height:825px){#app[data-page=home] .load-card .chart{height:calc(var(--chart-home) - 15px)}#app[data-page=home] .trave-card .chart{height:calc(var(--chart-trave) - 15px)}#app[data-page=home] .home-week{padding-top:6px!important;padding-bottom:6px!important}}
+/* Load cursor: interaction without resizing cards or re-rendering the app. */
+svg[data-load-cursor]{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+svg[data-load-cursor]:focus-visible{outline:2px solid var(--climb);outline-offset:2px;border-radius:4px}
+.load-cursor-overlay{pointer-events:none}
